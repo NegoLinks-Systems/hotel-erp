@@ -5,16 +5,18 @@ import {
   PROPERTY_TYPES, type Property, type DocTemplate, type BrandingKind,
 } from "@/hooks/useSettings";
 import { useAuth } from "@/contexts/AuthContext";
-import { Building2, Palette, FileText, Upload, Plus, Image as ImageIcon } from "lucide-react";
+import { Building2, Palette, FileText, Upload, Plus, Image as ImageIcon, Database } from "lucide-react";
+import { DemoDataTab } from "@/pages/settings/DemoDataTab";
 
-type Tab = "property" | "branding" | "templates";
+type Tab = "property" | "branding" | "templates" | "demo";
 const input = "w-full rounded-lg border border-slate-300 bg-transparent px-3 py-2 text-sm outline-none focus:border-brand dark:border-slate-700";
 const label2 = (s: string) => s.replace(/_/g, " ");
 
 export function SettingsPage({ propertyId }: { propertyId: string | null }) {
-  const { can } = useAuth();
+  const { can, roles } = useAuth();
   const [tab, setTab] = useState<Tab>("property");
   const writable = can("settings:write");
+  const isSuperAdmin = roles.includes("super_admin");
 
   if (!propertyId) {
     return <div className="text-slate-500">No property linked to your account.</div>;
@@ -27,10 +29,12 @@ export function SettingsPage({ propertyId }: { propertyId: string | null }) {
         <TabBtn active={tab === "property"} onClick={() => setTab("property")} icon={<Building2 size={16} />} label="Property" />
         <TabBtn active={tab === "branding"} onClick={() => setTab("branding")} icon={<Palette size={16} />} label="Branding" />
         <TabBtn active={tab === "templates"} onClick={() => setTab("templates")} icon={<FileText size={16} />} label="Templates" />
+        {isSuperAdmin && <TabBtn active={tab === "demo"} onClick={() => setTab("demo")} icon={<Database size={16} />} label="Demo Data" />}
       </div>
       {tab === "property" && <PropertyTab propertyId={propertyId} writable={writable} />}
       {tab === "branding" && <BrandingTab propertyId={propertyId} writable={writable} />}
       {tab === "templates" && <TemplatesTab writable={writable} />}
+      {tab === "demo" && isSuperAdmin && <DemoDataTab propertyId={propertyId} />}
     </div>
   );
 }
@@ -65,7 +69,24 @@ function PropertyTab({ propertyId, writable }: { propertyId: string; writable: b
 
   if (isLoading) return <div className="py-10 text-center text-slate-400">Loading…</div>;
 
+  const bookingLink = `${window.location.origin}/book?p=${propertyId}`;
+
   return (
+    <>
+    {/* Public booking link — the admin's shareable URL for the online booking engine */}
+    <div className="mb-4 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-brand/30 bg-brand/5 p-4">
+      <div className="min-w-0">
+        <div className="text-sm font-medium">Your public booking link</div>
+        <div className="truncate font-mono text-xs text-slate-500">{bookingLink}</div>
+      </div>
+      <button
+        type="button"
+        onClick={() => navigator.clipboard?.writeText(bookingLink)}
+        className="rounded-lg bg-brand px-3 py-1.5 text-sm font-medium text-brand-fg hover:opacity-90"
+      >
+        Copy link
+      </button>
+    </div>
     <Card>
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         <Field label="Property name"><input className={input} value={t("name")} onChange={(e) => set("name", e.target.value)} disabled={!writable} /></Field>
@@ -98,6 +119,7 @@ function PropertyTab({ propertyId, writable }: { propertyId: string; writable: b
       {saved && <p className="text-sm text-emerald-600">Saved.</p>}
       {writable && <SaveBar onSave={save} loading={update.isPending} />}
     </Card>
+    </>
   );
 }
 

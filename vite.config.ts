@@ -9,8 +9,8 @@ export default defineConfig({
     VitePWA({
       registerType: "autoUpdate",
       manifest: {
-        name: "Hospitality ERP",
-        short_name: "HotelERP",
+        name: "NegoLinks Hotel Management ERP",
+        short_name: "Hotel ERP",
         theme_color: "#0f172a",
         background_color: "#0f172a",
         display: "standalone",

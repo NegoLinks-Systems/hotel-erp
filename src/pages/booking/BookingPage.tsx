@@ -1,7 +1,7 @@
 import { useState } from "react";
 import type { ReactNode } from "react";
 import { supabase } from "@/lib/supabase";
-import { BedDouble, Users, CalendarDays, Check, Loader2, Search, ArrowLeft, Sparkles } from "lucide-react";
+import { Loader2, Search, ArrowLeft, Sparkles, Check, CalendarDays, Users } from "lucide-react";
 
 // ---- Types returned by the `book` edge function ----------------------------
 interface RoomTypeResult {
@@ -95,13 +95,17 @@ export function BookingPage() {
   const currency = results?.property.currency ?? "NGN";
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-slate-50 to-slate-100 dark:from-slate-950 dark:to-slate-900">
-      <header className="border-b border-slate-200 bg-white/80 backdrop-blur dark:border-slate-800 dark:bg-slate-900/80">
+    <div className="min-h-screen" style={{ background: "var(--bg-primary)" }}>
+      <header style={{ background: "rgba(14,14,28,0.9)", backdropFilter: "blur(10px)", borderBottom: "1px solid var(--bg-border)" }}>
         <div className="mx-auto flex max-w-3xl items-center gap-3 px-5 py-4">
-          <div className="grid h-9 w-9 place-items-center rounded-xl bg-brand text-brand-fg"><BedDouble size={18} /></div>
+          <div className="flex h-9 w-9 items-center justify-center rounded-xl font-black text-sm"
+            style={{ background: "linear-gradient(135deg,#D4AF37,#A8860A)", color: "#080810" }}>N</div>
           <div>
-            <div className="text-sm font-semibold leading-tight">{results?.property.name ?? "Book your stay"}</div>
-            <div className="text-xs text-slate-500">Secure online booking</div>
+            <div className="text-sm font-bold leading-tight"
+              style={{ background: "linear-gradient(135deg,#D4AF37,#F0D060)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent" }}>
+              {results?.property.name ?? "Book your stay"}
+            </div>
+            <div className="text-xs leading-tight" style={{ color: "var(--text-muted)" }}>Secure online booking · NegoLinks Hotel ERP</div>
           </div>
         </div>
       </header>
@@ -208,7 +212,7 @@ export function BookingPage() {
         )}
 
         <p className="mt-8 flex items-center justify-center gap-1.5 text-center text-xs text-slate-400">
-          <Sparkles size={12} /> Powered by your Hospitality platform
+          <Sparkles size={12} /> Powered by NegoLinks
         </p>
       </main>
     </div>

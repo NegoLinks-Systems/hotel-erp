@@ -75,21 +75,32 @@ export function GuestPortal() {
   }
 
   return (
-    <div className="min-h-screen bg-slate-50 dark:bg-slate-950">
+    <div className="min-h-screen" style={{ background: "var(--bg-primary)" }}>
       {/* Top bar */}
-      <header className="border-b border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900">
+      <header style={{ background: "var(--bg-surface)", borderBottom: "1px solid var(--bg-border)" }}>
         <div className="mx-auto flex max-w-4xl items-center justify-between px-5 py-4">
           <div className="flex items-center gap-3">
-            <div className="grid h-9 w-9 place-items-center rounded-xl bg-brand text-brand-fg"><Sparkles size={18} /></div>
+            <div className="flex h-9 w-9 items-center justify-center rounded-xl font-black text-sm"
+              style={{ background: "linear-gradient(135deg,#D4AF37,#A8860A)", color: "#080810" }}>N</div>
             <div>
-              <div className="text-sm font-semibold leading-tight">Guest Portal</div>
-              <div className="text-xs text-slate-500">Welcome back, {guest.full_name.split(" ")[0]}</div>
+              <div className="text-sm font-bold leading-tight"
+                style={{ background: "linear-gradient(135deg,#D4AF37,#F0D060)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent" }}>
+                NegoLinks
+              </div>
+              <div className="text-xs leading-tight" style={{ color: "var(--text-muted)" }}>
+                Welcome back, {guest.full_name.split(" ")[0]}
+              </div>
             </div>
           </div>
           <div className="flex items-center gap-3">
-            {guest.is_vip && <span className="rounded-full bg-amber-100 px-2 py-0.5 text-xs font-medium text-amber-700">VIP</span>}
-            <span className="hidden text-xs text-slate-500 sm:inline">{guest.loyalty_points.toLocaleString()} pts</span>
-            <button onClick={() => signOut()} className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 px-3 py-1.5 text-sm font-medium hover:bg-slate-100 dark:border-slate-700 dark:hover:bg-slate-800">
+            {guest.is_vip && (
+              <span className="rounded-full px-2 py-0.5 text-xs font-bold"
+                style={{ background: "var(--accent-glow)", border: "1px solid var(--accent-border)", color: "var(--accent-light)" }}>VIP</span>
+            )}
+            <span className="hidden text-xs sm:inline" style={{ color: "var(--text-muted)" }}>{guest.loyalty_points.toLocaleString()} pts</span>
+            <button onClick={() => signOut()}
+              className="inline-flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-sm font-medium transition hover:bg-white/5"
+              style={{ border: "1px solid var(--bg-border)", color: "var(--text-secondary)" }}>
               <LogOut size={14} /> <span className="hidden sm:inline">Sign out</span>
             </button>
           </div>

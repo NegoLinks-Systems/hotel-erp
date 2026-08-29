@@ -1,4 +1,4 @@
-# Hospitality ERP — Foundation
+# NegoLinks Hotel Management ERP
 
 A multi-tenant SaaS hotel & hospitality management platform.
 **Stack:** React 19 · TypeScript · Vite · Tailwind · React Query · React Hook Form · Zod · Supabase (Postgres + Auth + Storage + Edge Functions + RLS) · PWA.

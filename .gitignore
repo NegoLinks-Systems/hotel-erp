@@ -6,5 +6,3 @@ dist
 supabase/.branches
 supabase/.temp
 *.log
-
-.vercel

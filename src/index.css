@@ -2,7 +2,50 @@
 @tailwind components;
 @tailwind utilities;
 
-:root { color-scheme: light dark; }
+/* ============================================================
+   NEGOLINKS HOTEL ERP — LUXURY CHAMPAGNE THEME
+   Hotel ERP accent: Luxury Champagne #D4AF37
+   ============================================================ */
+:root {
+  /* ── Fixed brand constants (all NegoLinks products) ── */
+  --bg-primary:   #080810;
+  --bg-surface:   #0E0E1C;
+  --bg-card:      #131325;
+  --bg-border:    #1C1C34;
+  --text-primary: #FFFFFF;
+  --text-secondary:#A0A0B8;
+  --text-muted:   #5A5A78;
+  --success:      #22C55E;
+  --warning:      #F59E0B;
+  --danger:       #EF4444;
+  --info:         #3B82F6;
+
+  /* ── Hotel ERP — Luxury Champagne accent ── */
+  --accent-primary: #D4AF37;
+  --accent-light:   #F0D060;
+  --accent-deep:    #A8860A;
+  --accent-glow:    rgba(212, 175, 55, 0.12);
+  --accent-border:  rgba(212, 175, 55, 0.28);
+}
+
+/* Base */
 html, body, #root { height: 100%; }
-body { @apply bg-slate-50 text-slate-900 antialiased; }
-.dark body { @apply bg-slate-950 text-slate-100; }
+html { color-scheme: dark; }
+body {
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Tailwind dark class compatibility */
+.dark body { background: var(--bg-primary); color: var(--text-primary); }
+
+/* Scrollbars */
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: var(--bg-surface); }
+::-webkit-scrollbar-thumb { background: var(--bg-border); border-radius: 9999px; }
+::-webkit-scrollbar-thumb:hover { background: var(--accent-primary); }
+
+/* ── Accent utilities (used by Tailwind bg-brand / text-brand) ── */
+/* Tailwind config still wires brand → #D4AF37 so class-based use works too */

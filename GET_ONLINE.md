@@ -1,4 +1,4 @@
-# Getting the Hospitality ERP online — clean, start to finish
+# NegoLinks Hotel ERP — Getting Online
 
 This is the complete path from the zip on your machine to a live, working site on
 your own domain. It's written to avoid the common deployment traps (the ones that
